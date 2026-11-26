@@ -91,4 +91,12 @@ public class SprintDAO {
             p.setString(1,status); p.setInt(2,id); p.executeUpdate();
         }
     }
+    public boolean encerrar(int id, Usuario usuario) {
+        if(usuario==null) return false;
+        try(Connection c=Conexao.conectar(); PreparedStatement p=c.prepareStatement(
+            "UPDATE sprints SET status='ENCERRADA' WHERE id=? AND status<>'ENCERRADA' AND EXISTS (SELECT 1 FROM usuarios WHERE id=? AND cargo IN ('Product Owner','Scrum Master'))")) {
+            p.setInt(1,id); p.setInt(2,usuario.getId());
+            return p.executeUpdate()==1;
+        } catch(SQLException e) { return false; }
+    }
 }

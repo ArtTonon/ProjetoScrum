@@ -1,0 +1,111 @@
+.root { 
+    -fx-font-family: "Segoe UI", Arial, sans-serif; 
+    -fx-font-size: 13px; 
+}
+.auth-bg { 
+    -fx-background-color: linear-gradient(to bottom right, #10243a, #1f4868); 
+}
+.auth-card { 
+    -fx-background-color: white; 
+    -fx-background-radius: 16; 
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,.22), 28, 0, 0, 10); 
+    -fx-max-width: 350px;
+    -fx-max-height: 300px;
+    -fx-padding: 25px;
+}
+.auth-title { 
+    -fx-font-size: 28px; 
+    -fx-font-weight: bold; 
+    -fx-text-fill: #13263b; 
+}
+.subtitle { 
+    -fx-text-fill: #708096; 
+    -fx-font-size: 12px; 
+}
+.error-label { 
+    -fx-text-fill: #bf3348; 
+}
+.app-root { 
+    -fx-background-color: #f3f6fa; 
+}
+.sidebar { 
+    -fx-background-color: #15273b; 
+    -fx-padding: 30 16 18 16; 
+}
+.brand { 
+    -fx-text-fill: #80e4c2; 
+    -fx-font-size: 17px; 
+    -fx-font-weight: bold; 
+    -fx-padding: 0 0 24 0; 
+}
+.user-name { 
+    -fx-text-fill: white; 
+    -fx-font-weight: bold; 
+    -fx-font-size: 15px; 
+}
+.user-role { 
+    -fx-text-fill: #adc0d2; 
+    -fx-padding: 0 0 14 0; 
+}
+.nav-button { 
+    -fx-alignment: center-left; 
+    -fx-background-color: transparent; 
+    -fx-text-fill: #d5e0ea; 
+    -fx-padding: 12 14; 
+    -fx-background-radius: 7; 
+    -fx-cursor: hand; 
+}
+.nav-button:hover, .nav-active { 
+    -fx-background-color: #2b4761; 
+    -fx-text-fill: white; 
+}
+.content-scroll { 
+    -fx-background: #f3f6fa; 
+    -fx-background-color: transparent; 
+    -fx-border-color: transparent; 
+}
+.content { 
+    -fx-padding: 34; 
+    -fx-background-color: #f3f6fa; 
+}
+.page-title { 
+    -fx-font-size: 27px; 
+    -fx-font-weight: bold; 
+    -fx-text-fill: #172c42; 
+}
+.section-title { 
+    -fx-font-size: 18px; 
+    -fx-font-weight: bold; 
+    -fx-text-fill: #172c42; 
+}
+.metric-card { 
+    -fx-background-color: white; 
+    -fx-background-radius: 12; 
+    -fx-padding: 18; 
+    -fx-min-width: 115; 
+    -fx-effect: dropshadow(gaussian, rgba(23,43,64,.07), 12, 0, 0, 3); 
+}
+.metric-value { 
+    -fx-font-size: 29px; 
+    -fx-font-weight: bold; 
+    -fx-text-fill: #176e90; 
+}
+.primary-button { 
+    -fx-background-color: #167c9c; 
+    -fx-text-fill: white; 
+    -fx-font-weight: bold; 
+    -fx-background-radius: 7; 
+    -fx-padding: 10 18; 
+    -fx-cursor: hand; 
+}
+.primary-button:hover { 
+    -fx-background-color: #0e5e79; 
+}
+.table-view { 
+    -fx-background-radius: 9; 
+    -fx-border-radius: 9; 
+    -fx-border-color: #e0e7ef; 
+}
+.text-field, .password-field, .combo-box, .date-picker { 
+    -fx-pref-height: 36; 
+}

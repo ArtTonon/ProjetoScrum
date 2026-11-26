@@ -78,10 +78,29 @@ public class ProductBacklogDAO {
         } catch(SQLException e) { System.out.println("Erro ao consultar backlog: " + e.getMessage()); return false; }
     }
 
-    public void atualizarStatus(int id, String status) throws SQLException {
+    public static final String[] STATUS = {"PENDENTE", "PLANEJADO", "EM ANDAMENTO", "EM VALIDAÇÃO", "CONCLUÍDO"};
+
+    public boolean alterarStatus(int id, String status, Usuario usuario) {
+        if(usuario==null || !java.util.Arrays.asList(STATUS).contains(status)) return false;
+        String sql = """
+            UPDATE itens_backlog SET status=? WHERE id=?
+            AND EXISTS (SELECT 1 FROM usuarios WHERE id=? AND cargo='Product Owner')
+            AND (? <> 'CONCLUÍDO' OR (
+                EXISTS (SELECT 1 FROM tarefas WHERE backlog_id=itens_backlog.id)
+                AND NOT EXISTS (SELECT 1 FROM tarefas WHERE backlog_id=itens_backlog.id
+                    AND UPPER(status) NOT IN ('CONCLUÍDA','CONCLUIDA'))))
+            """;
+        try(Connection c=Conexao.conectar(); PreparedStatement p=c.prepareStatement(sql)) {
+            p.setString(1,status); p.setInt(2,id); p.setInt(3,usuario.getId()); p.setString(4,status);
+            return p.executeUpdate()==1;
+        } catch(SQLException e) { System.out.println(e.getMessage()); return false; }
+    }
+    public boolean alterarPrioridade(int id, int prioridade, Usuario usuario) {
+        if(usuario==null || prioridade<1) return false;
         try(Connection c=Conexao.conectar(); PreparedStatement p=c.prepareStatement(
-                "UPDATE itens_backlog SET status=? WHERE id=?")) {
-            p.setString(1,status); p.setInt(2,id); p.executeUpdate();
-        }
+            "UPDATE itens_backlog SET prioridade=? WHERE id=? AND EXISTS (SELECT 1 FROM usuarios WHERE id=? AND cargo IN ('Product Owner'))")) {
+            p.setInt(1,prioridade); p.setInt(2,id); p.setInt(3,usuario.getId());
+            return p.executeUpdate()==1;
+        } catch(SQLException e) { return false; }
     }
 }

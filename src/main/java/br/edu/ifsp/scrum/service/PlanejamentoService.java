@@ -23,11 +23,7 @@ public class PlanejamentoService {
                         id=r.getInt(1);
                     }
                 }
-                try(PreparedStatement p=c.prepareStatement("UPDATE itens_backlog SET status='EM ANDAMENTO' WHERE id=?")) {
-                    p.setInt(1,backlogId);
-                    if(p.executeUpdate()!=1) throw new SQLException("Item do backlog nao encontrado");
-                }
-                try(PreparedStatement p=c.prepareStatement("UPDATE sprints SET status='INICIADA' WHERE id=?")) {
+                try(PreparedStatement p=c.prepareStatement("UPDATE sprints SET status='INICIADA' WHERE id=? AND status<>'ENCERRADA'")) {
                     p.setInt(1,sprintId);
                     if(p.executeUpdate()!=1) throw new SQLException("Sprint nao encontrada");
                 }

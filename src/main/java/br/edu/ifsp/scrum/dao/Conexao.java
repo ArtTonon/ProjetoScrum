@@ -65,6 +65,23 @@ public final class Conexao {
                     FOREIGN KEY (backlog_id) REFERENCES itens_backlog(id)
                 )
                 """);
+            String calculo = """
+                UPDATE itens_backlog SET status=CASE
+                  WHEN NOT EXISTS(SELECT 1 FROM tarefas WHERE backlog_id=itens_backlog.id) THEN 'PENDENTE'
+                  WHEN NOT EXISTS(SELECT 1 FROM tarefas WHERE backlog_id=itens_backlog.id AND UPPER(status) NOT IN ('CONCLUÍDA','CONCLUIDA')) THEN 'EM VALIDAÇÃO'
+                  WHEN EXISTS(SELECT 1 FROM tarefas WHERE backlog_id=itens_backlog.id AND UPPER(status)<>'A FAZER') THEN 'EM ANDAMENTO'
+                  ELSE 'PLANEJADO' END
+                """;
+            s.execute("CREATE TRIGGER IF NOT EXISTS backlog_tarefa_insert AFTER INSERT ON tarefas BEGIN " + calculo + " WHERE id=NEW.backlog_id; END");
+            s.execute("CREATE TRIGGER IF NOT EXISTS backlog_tarefa_update AFTER UPDATE OF status ON tarefas WHEN OLD.status<>NEW.status BEGIN " + calculo + " WHERE id=NEW.backlog_id; END");
+            s.execute("CREATE TRIGGER IF NOT EXISTS backlog_tarefa_delete AFTER DELETE ON tarefas BEGIN " + calculo + " WHERE id=OLD.backlog_id; END");
+            s.execute("CREATE TABLE IF NOT EXISTS migracoes_backlog (id INTEGER PRIMARY KEY)");
+            s.execute("BEGIN");
+            try {
+                s.execute(calculo + " WHERE status NOT IN ('CONCLUÍDO','CONCLUIDO') AND NOT EXISTS(SELECT 1 FROM migracoes_backlog WHERE id=1)");
+                s.execute("INSERT OR IGNORE INTO migracoes_backlog VALUES(1)");
+                s.execute("COMMIT");
+            } catch(SQLException e) { s.execute("ROLLBACK"); throw e; }
         }
     }
 }

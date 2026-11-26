@@ -72,6 +72,15 @@ public class Main {
                 case 12 -> excluirUsuario();
                 case 13 -> { sessao = null; if (!entrar()) return; }
                 case 14 -> alterarCargoUsuario();
+                case 15 -> { backlogDAO.listar(); int id=lerInt("ID do item: "); int p=lerInt("Nova prioridade: "); System.out.println(backlogDAO.alterarPrioridade(id,p,sessao)?"Prioridade atualizada!":"Alteracao recusada."); }
+                case 17 -> {
+                    backlogDAO.listar(); int id=lerInt("ID do item: ");
+                    String[] estados=ProductBacklogDAO.STATUS;
+                    for(int i=0;i<estados.length;i++) System.out.println((i+1)+" - "+estados[i]);
+                    int escolha=lerInt("Novo status: ");
+                    System.out.println(escolha>=1 && escolha<=estados.length && backlogDAO.alterarStatus(id,estados[escolha-1],sessao)?"Status atualizado!":"Alteracao recusada.");
+                }
+                case 16 -> { sprintDAO.listar(); int id=lerInt("ID da Sprint: "); System.out.println(sprintDAO.encerrar(id,sessao)?"Sprint encerrada!":"Alteracao recusada."); }
                 case 0 -> System.out.println("Programa encerrado.");
                 default -> System.out.println("Opcao invalida.");
             }
@@ -79,9 +88,7 @@ public class Main {
         } while (opcao != 0);
     }
 
-    // ========================================
     // MENU PRINCIPAL
-    // ========================================
 
     private static void exibirMenu() {
         System.out.println("\n======================================");
@@ -103,6 +110,9 @@ public class Main {
         mostrarOpcao(12, "Excluir usuario");
         mostrarOpcao(13, "Trocar usuario / sair da sessao");
         mostrarOpcao(14, "Alterar cargo de membro");
+        mostrarOpcao(15, "Alterar prioridade do Backlog");
+        mostrarOpcao(16, "Encerrar Sprint");
+        mostrarOpcao(17, "Alterar status do Backlog");
         mostrarOpcao(0, "Sair");
     }
 
@@ -123,16 +133,14 @@ public class Main {
         if (!productOwner && !scrumMaster && !desenvolvedor) return false;
 
         return switch (opcao) {
-            case 1, 3, 12, 14 -> productOwner;
-            case 2, 5, 6 -> productOwner || scrumMaster;
-            case 4, 7, 8, 9, 10, 11, 13, 0 -> true;
+            case 1, 3, 12, 14, 15, 17 -> productOwner;
+            case 5, 16 -> productOwner || scrumMaster;
+            case 2, 4, 6, 7, 8, 9, 10, 11, 13, 0 -> true;
             default -> false;
         };
     }
 
-    // ========================================
     // USUÁRIOS
-    // ========================================
 
     private static void cadastrarUsuario() {
 
@@ -246,9 +254,7 @@ public class Main {
         }
     }
 
-    // ========================================
     // PRODUCT BACKLOG
-    // ========================================
 
     private static void cadastrarBacklog() {
 
@@ -283,9 +289,7 @@ public class Main {
         backlogDAO.listar();
     }
 
-    // ========================================
     // SPRINTS
-    // ========================================
 
     private static void criarSprint() {
 
@@ -326,9 +330,7 @@ public class Main {
         sprintDAO.listar();
     }
 
-    // ========================================
     // PLANEJAMENTO DA SPRINT
-    // ========================================
 
     private static void planejarSprint() {
         System.out.println("\n--- Planejar Sprint ---");
@@ -359,9 +361,7 @@ public class Main {
         }
     }
 
-    // ========================================
     // TAREFAS
-    // ========================================
 
     private static void listarTarefas() {
 
@@ -393,13 +393,11 @@ public class Main {
             default -> null;
         };
         if(status==null) {System.out.println("Status invalido.");return;}
-        if(tarefaDAO.alterarStatus(id,status)) System.out.println("Status atualizado!");
+        if(tarefaDAO.alterarStatus(id,status,sessao)) System.out.println("Status atualizado!");
         else System.out.println("Tarefa nao encontrada ou falha ao atualizar.");
     }
 
-    // ========================================
     // RESUMO DO PROJETO
-    // ========================================
 
     private static void mostrarResumo() {
         System.out.println("\n--- RESUMO DO PROJETO ---");
@@ -410,9 +408,7 @@ public class Main {
         System.out.println("Tarefas: "+resumoDAO.contar("tarefas"));
     }
 
-    // ========================================
     // MÉTODOS DE LEITURA
-    // ========================================
 
     private static boolean entrar() {
         for (int tentativa = 1; tentativa <= 3; tentativa++) {

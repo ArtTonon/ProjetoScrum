@@ -96,10 +96,11 @@ public class TarefaDAO {
         }
     }
 
-    public boolean alterarStatus(int id, String status) {
+    public boolean alterarStatus(int id, String status, Usuario usuario) {
+        if(usuario==null) return false;
         try(Connection c=Conexao.conectar(); PreparedStatement p=c.prepareStatement(
-                "UPDATE tarefas SET status=? WHERE id=?")) {
-            p.setString(1,status); p.setInt(2,id);
+                "UPDATE tarefas SET status=? WHERE id=? AND EXISTS (SELECT 1 FROM usuarios u WHERE u.id=? AND (u.cargo IN ('Product Owner','Scrum Master') OR (u.cargo='Desenvolvedor' AND tarefas.usuario_id=u.id)))")) {
+            p.setString(1,status); p.setInt(2,id); p.setInt(3,usuario.getId());
             return p.executeUpdate()>0;
         } catch(SQLException e) { System.out.println("Erro ao atualizar tarefa: " + e.getMessage()); return false; }
     }

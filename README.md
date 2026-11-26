@@ -52,3 +52,37 @@ Por seguranca, o usuario logado nao pode excluir sua propria conta nesta versao.
 **Atenção:** nao use senhas reais de outros servicos. O sistema e didatico, sem
 recuperacao de senha, bloqueio persistente ou auditoria. Os cargos antigos
 sao preservados conforme registrados no SQLite.
+
+## Interface grafica JavaFX (nova)
+
+A interface grafica foi adicionada **sem remover o menu de terminal**. Usa JavaFX 17,
+CSS e as mesmas tabelas do SQLite. O banco `scrum.db` deve ficar ao lado do `pom.xml`.
+
+### Iniciar a interface grafica
+
+```powershell
+mvn clean javafx:run
+```
+
+### Iniciar o menu de terminal anterior
+
+```powershell
+mvn exec:java
+```
+
+A primeira execucao do JavaFX com banco vazio solicita o cadastro do Product Owner.
+Depois, a tela de login valida e-mail e senha usando `UsuarioDAO`.
+
+Telas: Dashboard (contadores e ultimas tarefas), Backlog (consulta/cadastro),
+Sprints (consulta/cadastro/planejamento), Tarefas (consulta e mudanca de status),
+Usuarios (consulta/cadastro/alteracao de cargo/exclusao mediante senha).
+
+Permissoes: Product Owner gerencia membros e backlog; Product Owner e Scrum Master
+criam e planejam Sprints; os tres cargos consultam e atualizam tarefas.
+A interface verifica permissoes antes de exibir ou executar operacoes.
+
+O projeto utiliza a interface JavaFX criada programaticamente em `gui/ScrumApp.java`,
+com estilo em `src/main/resources/css/app.css`. FXML pode ser introduzido posteriormente.
+
+**Requisitos:** JDK 17+ e Maven com acesso as dependencias na primeira execucao.
+O projeto nao inclui o arquivo `scrum.db`, para proteger os dados.

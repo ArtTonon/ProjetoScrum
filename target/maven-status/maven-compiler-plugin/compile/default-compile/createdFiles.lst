@@ -1,6 +1,10 @@
+br\edu\ifsp\scrum\gui\ScrumApp$1.class
 br\edu\ifsp\scrum\model\Sprint.class
+br\edu\ifsp\scrum\gui\ScrumApp.class
 br\edu\ifsp\scrum\model\Tarefa.class
+br\edu\ifsp\scrum\gui\ScrumApp$2.class
 br\edu\ifsp\scrum\dao\UsuarioDAO.class
+br\edu\ifsp\scrum\gui\ScrumApp$Acao.class
 br\edu\ifsp\scrum\model\ProductBacklog.class
 br\edu\ifsp\scrum\dao\SprintDAO.class
 br\edu\ifsp\scrum\dao\TarefaDAO.class
